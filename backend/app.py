@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
 import mysql.connector
 import bcrypt
@@ -10,6 +10,10 @@ app = Flask(
     static_folder="../static"
 )
 CORS(app)
+
+@app.route("/")
+def home():
+    return render_template("index.html")
 
 # Database connection
 def get_db_connection():
