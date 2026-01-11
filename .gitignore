@@ -1,14 +1,19 @@
 # Python
-venv/
 __pycache__/
 *.pyc
 
-# Environment files
+# Virtual environment
+venv/
+
+# Environment variables
 .env
 
-# Pickle files
-*.pkl
-
-# OS files
+# OS
 .DS_Store
 Thumbs.db
+
+# ML / Large files
+*.pkl
+*.h5
+*.pt
+*.dll
