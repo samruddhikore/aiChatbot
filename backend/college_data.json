@@ -1,0 +1,32 @@
+{
+  "greeting": [
+    "hello",
+    "hi",
+    "hey"
+  ],
+
+  "courses": {
+    "answer": "Yes 😊 Our college offers B.Tech, MBA, and MCA courses. You can choose based on your interest. "
+  },
+
+  "admission": {
+    "answer": "Admission usually starts in June every year. It is based on entrance exams and merit. The admission process starts in June every year. Students can apply online through the college website. Admission is based on entrance exam marks and merit list. Required documents include marksheets, ID proof, and photographs."
+  },
+
+  "fees": {
+    "answer": "The fee structure is affordable. B.Tech fees are around 80,000 per year, and MBA/MCA fees may vary."
+  },
+
+  "placement": {
+    "answer": "Yes 👍 We have an active placement cell. Many students get placed in reputed companies every year."
+  },
+
+  "campus": {
+    "answer": "Our campus has modern classrooms, computer labs, library, hostels, and sports facilities."
+  },
+
+  "hostel": {
+    "answer": "Yes 😊 Hostel facilities are available for both boys and girls with good security."
+    
+  }
+}

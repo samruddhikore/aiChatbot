@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College Enquiry ChatBot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top-bar">
+    <img src="cute.png" alt="College Logo">
+    <h3>College Enquiry ChatBot</h3>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<main class="chat-area" id="chatArea">
+    <div id="chatbox">
+        <div class="message bot">
+            <strong>ChatBot</strong><br>
+            Hello 👋 I'm here to help you with admissions, courses, fees, and campus information.
+        </div>
+
+        <div id="typing" class="message bot typing hidden">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</main>
+
+<footer class="input-bar">
+    <input type="text" id="userInput" placeholder="Ask anything..." />
+    <button id="sendBtn">➤</button>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

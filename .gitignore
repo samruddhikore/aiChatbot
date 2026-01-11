@@ -1,0 +1,14 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Environment files
+.env
+
+# Pickle files
+*.pkl
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,138 @@
+/* ===== GLOBAL RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(#f3fbf7, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #2f3e34;
+}
+
+/* ===== AUTH CONTAINER ===== */
+.auth-container {
+    width: 380px;
+    background: #ffffff;
+    padding: 35px 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    border: 1px solid #dff3ea;
+    animation: slideUp 0.5s ease;
+}
+
+/* ===== HEADER ===== */
+.auth-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-header img {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+.auth-header h2 {
+    font-size: 26px;
+    color: #2f5d4a;
+    font-weight: 700;
+}
+
+/* ===== INPUT GROUP ===== */
+.auth-group {
+    margin-bottom: 18px;
+}
+
+.auth-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #567a68;
+}
+
+.auth-group input {
+    width: 100%;
+    padding: 14px 15px;
+    border-radius: 10px;
+    border: 1px solid #8fcdb3;
+    font-size: 15px;
+    transition: 0.2s ease;
+}
+
+.auth-group input:focus {
+    outline: none;
+    border-color: #4ea68a;
+    box-shadow: 0 0 0 2px rgba(78,166,138,0.2);
+}
+
+/* ===== BUTTON ===== */
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: #6bbf9c;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+    margin-top: 10px;
+}
+
+.auth-btn:hover {
+    background: #12905b;
+}
+
+/* ===== FOOTER TEXT ===== */
+.auth-footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: #2f5d4a;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== ERROR MESSAGE ===== */
+.error-msg {
+    background: #ffeaea;
+    color: #c0392b;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    display: none;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 420px) {
+    .auth-container {
+        width: 90%;
+        padding: 30px 20px;
+    }
+}

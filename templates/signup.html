@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Signup | College ChatBot</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="auth-header">
+        <img src="cute.png" alt="logo">
+        <h2>Create Account</h2>
+    </div>
+
+    <div id="error" class="error-msg" style="display:none;"></div>
+
+    <div class="auth-group">
+        <label>Mobile Number or Email</label>
+        <input id="mobile" type="text" placeholder="Enter mobile or email" autocomplete="text">
+    </div>
+
+    <div class="auth-group">
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Create password" autocomplete="new-password">
+    </div>
+
+    <div class="auth-group">
+        <label>Confirm Password</label>
+        <input id="confirmPassword" type="password" placeholder="Confirm password">
+    </div>
+
+    <button class="auth-btn" onclick="signup()">Signup</button>
+
+    <div class="auth-footer">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </div>
+</div>
+
+<script>
+// Mobile or Email validation
+function isValidMobileOrEmail(value) {
+    const mobileRegex = /^[0-9]{10}$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return mobileRegex.test(value) || emailRegex.test(value);
+}
+
+// Strong password validation
+function isStrongPassword(password) {
+    // At least 1 letter, 1 number, 1 special symbol, min 6 chars
+    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{6,}$/;
+    return passwordRegex.test(password);
+}
+
+function signup() {
+    const mobile = document.getElementById("mobile").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const error = document.getElementById("error");
+
+    error.style.display = "none";
+
+    if (!mobile || !password || !confirmPassword) {
+        error.style.display = "block";
+        error.innerText = "❌ All fields are required!";
+        return;
+    }
+
+    if (!isValidMobileOrEmail(mobile)) {
+        error.style.display = "block";
+        error.innerText = "❌ Enter a valid 10-digit mobile number or email!";
+        return;
+    }
+
+    if (!isStrongPassword(password)) {
+        error.style.display = "block";
+        error.innerText =
+            "❌ Password must contain at least:\n" +
+            "• One letter\n" +
+            "• One number\n" +
+            "• One special symbol (@ $ ! % * # ? &)\n" +
+            "• Minimum 6 characters";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        error.style.display = "block";
+        error.innerText = "❌ Passwords do not match!";
+        return;
+    }
+
+    fetch("http://127.0.0.1:5000/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mobile, password })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            window.location.href = "login.html";
+        } else {
+            error.style.display = "block";
+            error.innerText = data.message;
+        }
+    })
+    .catch(() => {
+        error.style.display = "block";
+        error.innerText = "❌ Server error. Try again later.";
+    });
+}
+</script>
+
+</body>
+</html>
