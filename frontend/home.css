@@ -1,0 +1,198 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f3fbf7;
+    color: #2f3e34;
+}
+
+/* ===== HEADER ===== */
+.top-bar {
+    height: 70px;
+    background: #dff3ea;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 30px;
+    border-bottom: 1px solid #b9e2cf;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 5;
+}
+
+.top-bar img {
+    width: 42px;
+    height: 42px;
+}
+
+.top-bar h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2f5d4a;
+}
+
+/* ===== MAIN SECTION ===== */
+.main-section {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ===== BACKGROUND IMAGE ===== */
+.bg-image {
+    position: absolute;
+    inset: 0;
+    background: url("college-bg.jpg") center/cover no-repeat;
+    filter: blur(7px);
+    opacity: 0.28;
+    z-index: 1;
+}
+
+/* ===== BRANCH SLIDER ===== */
+.branch-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.track {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    gap: 90px;
+    font-size: 95px;
+    font-weight: 800;
+    color: rgba(47, 93, 74, 0.08);
+    animation: slide 22s linear infinite;
+}
+
+@keyframes slide {
+    0% { transform: translateX(0) translateY(-50%); }
+    100% { transform: translateX(-50%) translateY(-50%); }
+}
+
+/* ===== GLASS WELCOME CARD ===== */
+.welcome-card {
+    position: relative;
+    z-index: 3;
+    max-width: 520px;
+    padding: 45px 60px;
+    text-align: center;
+    border-radius: 22px;
+
+    background: rgba(214, 243, 233, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(107, 191, 156, 0.35);
+    box-shadow:
+        0 30px 70px rgba(0,0,0,0.15),
+        inset 0 0 22px rgba(128, 231, 160, 0.45);
+
+    animation: fadeUp 1.2s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-card h1 {
+    font-size: 38px;
+    font-weight: 750;
+    color: #2f5d4a;
+    margin-bottom: 14px;
+}
+
+.welcome-card p {
+    font-size: 16px;
+    color: #355f4f;
+    margin-bottom: 32px;
+}
+
+/* ===== BUTTONS ===== */
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+}
+
+.btn {
+    padding: 12px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.25s ease;
+}
+
+.primary {
+    background: #6bbf9c;
+    color: white;
+}
+
+.primary:hover {
+    background: #12905b;
+    transform: translateY(-2px);
+}
+
+.outline {
+    border: 2px solid #6bbf9c;
+    color: #2f5d4a;
+}
+
+.outline:hover {
+    background: rgba(255,255,255,0.6);
+    transform: translateY(-2px);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    height: 70px;
+    background: #dff3ea;
+    text-align: center;
+    padding: 12px;
+    border-top: 1px solid #b9e2cf;
+    z-index: 5;
+}
+
+.footer p {
+    font-size: 14px;
+    color: #2f5d4a;
+    line-height: 1.4;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .track {
+        font-size: 60px;
+        gap: 45px;
+    }
+
+    .welcome-card {
+        padding: 35px 25px;
+        margin: 20px;
+    }
+
+    .welcome-card h1 {
+        font-size: 30px;
+    }
+}
